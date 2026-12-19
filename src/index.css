@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-stage-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-stage-typewriter: 'Courier Prime', 'Courier New', monospace;
+  --font-stage-script: 'Yellowtail', cursive;
+  --stage-red: #d61128;
+  --stage-bg: #f1f0f0;
+  --stage-ink: #0b0b0b;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-ui);
+    background-color: #0c0c0e;
+    color: #f4f4f5;
+  }
+}
+
+.font-stage-wide {
+  font-family: var(--font-stage-display);
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+}
+
+.font-stage-type {
+  font-family: var(--font-stage-typewriter);
+}
+
+.font-stage-script {
+  font-family: var(--font-stage-script);
+}
+
+.font-studio-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* CRT scanline texture matched sharply to reference video (bright #f7f7f7 base with crisp ~5px horizontal lines) */
+.stage-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(20, 24, 20, 0.115) 3px,
+    rgba(16, 20, 16, 0.055) 4px,
+    rgba(255, 255, 255, 0.03) 5px
+  );
+  pointer-events: none;
+}
+
+.stage-scanlines-strong {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.07) 4px
+  );
+  pointer-events: none;
+}
+
+/* Subtle organic CRT paper tint matching reference brightness */
+.stage-paper-grain {
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.45) 0%, rgba(235, 235, 236, 0.16) 100%),
+    linear-gradient(180deg, rgba(242, 238, 244, 0.18) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(238, 240, 238, 0.2) 100%);
+  pointer-events: none;
+}
+
+/* Outlined red metric figures matched to #d61128 fill with crisp dark border */
+.stage-red-num {
+  color: #d61128;
+  -webkit-text-stroke: 1.5px #111111;
+  paint-order: stroke fill;
+}
+
+.stage-red-num-sm {
+  color: #d61128;
+  -webkit-text-stroke: 1.25px #111111;
+  paint-order: stroke fill;
+}
+
+/* Neon green glowing cursive script inside Scene 1 phone */
+.neon-green-script {
+  color: #67f079;
+  text-shadow:
+    0 0 6px rgba(34, 197, 94, 0.95),
+    0 0 14px rgba(22, 163, 74, 0.9),
+    0 0 28px rgba(22, 163, 74, 0.7),
+    0 0 42px rgba(21, 128, 61, 0.5);
+}
+
+/* Sleek horizontal range slider for studio timeline & compare wipe */
+input[type='range'].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].studio-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+}
+
+input[type='range'].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: #f4f4f5;
+  border: 2px solid #0c0c0e;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+input[type='range'].studio-range:focus-visible {
+  outline: 2px solid #d61128;
+  outline-offset: 4px;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+}
